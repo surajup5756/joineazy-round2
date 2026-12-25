@@ -58,3 +58,15 @@
 - Chromium failed to start, so screenshots, visual comparisons, and zero-console-error checks across all routes were not run.
 - No backend files were modified.
 - The supplied ZIP did not contain a `.git` repository, so per-task Git commits could not be appended to the user's existing history.
+
+## Update: second pass (Tasks 4, 8, 9, 10)
+- **Task 4:** the assignment detail page now shows the checkmark success state after submit and after acknowledge. The list page already had it.
+- **Task 7:** removed the unused `Icon` component. Nothing referenced it.
+- **Task 8:** responsive audit done at 375px, 768px and 1280px for the eight required screens (`docs/before/audit.json`, `docs/after/audit.json`). No horizontal overflow was found. One real defect was fixed: below 760px the hero headline and copy were hard to read over the campus photo, so the overlay is darker on mobile only.
+- **Task 9:** the three base64 copies of the campus photo are replaced with `assets/university-campus.jpg`. `index.html` went from about 1.8 MB to 78 KB. All 24 screenshots are pixel-identical before and after this change.
+- **Task 10:** `docs/before/` and `docs/after/` contain real screenshots now. The README describes the frontend tests in `frontend/tests/`.
+
+## Verification
+- `frontend/tests`: flow test 34/34 passing with no console errors. Auth fallback test passing.
+- Screenshots were captured with headless Chromium (puppeteer-core), not by hand.
+- Limitation: the audit checks overflow in the DOM. It does not detect every visual problem, so the modal and tablet layouts were checked less thoroughly than the mobile landing page.
