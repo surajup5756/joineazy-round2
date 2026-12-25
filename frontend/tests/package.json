@@ -2,7 +2,8 @@
   "name": "joineazy-frontend-tests",
   "private": true,
   "scripts": {
-    "test": "node flow-test.js && node auth-fallback-test.js"
+    "test": "node flow-test.js && node auth-fallback-test.js",
+    "live": "node live-api-test.js"
   },
   "devDependencies": {
     "jsdom": "^24.1.0",
