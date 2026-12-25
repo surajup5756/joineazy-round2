@@ -1,0 +1,152 @@
+{
+  "375": {
+    "landing": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "portal": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "student-login": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "student-dashboard": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "student-assignments": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "professor-login": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "professor-dashboard": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    },
+    "professor-create-modal": {
+      "scrollW": 375,
+      "innerW": 375,
+      "count": 0,
+      "sample": []
+    }
+  },
+  "768": {
+    "landing": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "portal": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "student-login": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "student-dashboard": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "student-assignments": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "professor-login": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "professor-dashboard": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    },
+    "professor-create-modal": {
+      "scrollW": 768,
+      "innerW": 768,
+      "count": 0,
+      "sample": []
+    }
+  },
+  "1280": {
+    "landing": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "portal": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "student-login": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "student-dashboard": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "student-assignments": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "professor-login": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "professor-dashboard": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    },
+    "professor-create-modal": {
+      "scrollW": 1280,
+      "innerW": 1280,
+      "count": 0,
+      "sample": []
+    }
+  }
+}
