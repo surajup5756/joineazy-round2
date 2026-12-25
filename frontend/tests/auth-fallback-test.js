@@ -1,6 +1,7 @@
+const path = require('path');
 const fs=require('fs'); const {JSDOM,VirtualConsole}=require('jsdom');
 let html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
-html=html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/react\/18\.3\.1\/umd\/react\.production\.min\.js"><\/script>/,()=>'<script>'+fs.readFileSync(require.resolve('react/umd/react.production.min.js'),'utf8')+'</script>').replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/react-dom\/18\.3\.1\/umd\/react-dom\.production\.min\.js"><\/script>/,()=>'<script>'+fs.readFileSync(require.resolve('react-dom/umd/react-dom.production.min.js'),'utf8')+'</script>');
+html=html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/react\/18\.3\.1\/umd\/react\.production\.min\.js"><\/script>/,()=>'<script>'+fs.readFileSync(path.join(path.dirname(require.resolve('react')), 'umd', 'react.production.min.js'),'utf8')+'</script>').replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/react-dom\/18\.3\.1\/umd\/react-dom\.production\.min\.js"><\/script>/,()=>'<script>'+fs.readFileSync(path.join(path.dirname(require.resolve('react-dom')), 'umd', 'react-dom.production.min.js'),'utf8')+'</script>');
 const dom=new JSDOM(html,{runScripts:'dangerously',url:'http://localhost/',pretendToBeVisual:true,
  beforeParse(w){ w.fetch=async(url,opts={})=>{ const u=String(url);
    if(u.endsWith('/health')) return {ok:true,status:200,json:async()=>({status:'ok'})};

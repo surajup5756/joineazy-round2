@@ -3,8 +3,8 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const ROOT = path.join(__dirname, '..', 'index.html');
 let html = fs.readFileSync(ROOT, 'utf8');
-const react = fs.readFileSync(require.resolve('react/umd/react.production.min.js'), 'utf8');
-const reactDom = fs.readFileSync(require.resolve('react-dom/umd/react-dom.production.min.js'), 'utf8');
+const react = fs.readFileSync(path.join(path.dirname(require.resolve('react')), 'umd', 'react.production.min.js'), 'utf8');
+const reactDom = fs.readFileSync(path.join(path.dirname(require.resolve('react-dom')), 'umd', 'react-dom.production.min.js'), 'utf8');
 html = html.replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/react\/18\.3\.1\/umd\/react\.production\.min\.js"><\/script>/, () => '<script>' + react + '</script>')
            .replace(/<script src="https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/react-dom\/18\.3\.1\/umd\/react-dom\.production\.min\.js"><\/script>/, () => '<script>' + reactDom + '</script>');
 const errors = [];
