@@ -256,3 +256,20 @@ Visual and responsive checks (run with a headless Chromium through puppeteer-cor
 
 - `cd backend && npm test` runs the API suite (20 checks) and the JWT suite (13 checks).
 - `cd frontend/tests && npm install && npm run live` checks that the frontend signs in through the real API and loads courses from PostgreSQL.
+
+## Supabase (hosted PostgreSQL)
+
+The database can run on Supabase (free plan). The backend uses the same `DATABASE_URL` for local Docker and Supabase.
+
+1. In the Supabase dashboard, open the project and go to **Project Settings → Database → Reset database password**. Save the new password somewhere safe.
+2. Open **Connect** (or **Project Settings → Database**) and copy the **Session pooler** URI. Replace the password placeholder with your password, URL-encoded (for example `@` becomes `%40`).
+3. In `backend/.env`, set:
+   ```
+   DATABASE_URL=postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres
+   DATABASE_SSL=true
+   ```
+4. Run `cd backend && npm run db:check`. It should report `SSL in use: yes`. Then `npm run db:schema` and `npm run db:seed`, which skip work that is already done.
+
+The schema is already applied to the `joineazy` project on Supabase (region `ap-south-1`), with the demo accounts and the security fixes. Row Level Security is enabled on every public table, so the public Supabase API cannot read them. The backend connects as the table owner and is not affected. The Supabase security advisor reports no errors or warnings. It reports one informational item, "RLS enabled, no policy", which is intentional.
+
+On the free plan, a project pauses after about a week without activity. Resume it from the dashboard.
