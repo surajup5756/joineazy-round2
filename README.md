@@ -229,3 +229,30 @@ Visual and responsive checks (run with a headless Chromium through puppeteer-cor
 - The one responsive fix was a darker hero overlay below 760px, so the headline and copy stay readable over the campus photo.
 - The campus photo is now loaded from `frontend/assets/university-campus.jpg` instead of three embedded base64 copies. The 24 screenshots are pixel-identical before and after this change.
 - Desktop and tablet were checked by the overflow audit and the screenshots. The visual review covered the mobile landing page and the create-assignment modal.
+
+## Backend, database and JWT
+
+**Setup**
+
+1. `cd backend && cp .env.example .env`, then set `JWT_SECRET` to a random value of at least 32 characters. The server refuses to start with a missing, short or placeholder secret.
+2. `docker compose up -d` from the project root. The schema loads only into a fresh database volume. To reset a development database, run `docker compose down -v` first.
+3. `cd backend && npm install && npm run db:seed && npm start`. The API runs at `http://localhost:4000/api`.
+
+**Database rules (enforced in `schema.sql`, not only in the API)**
+
+- A student can belong to only one group per course (trigger).
+- Each group has at most one leader, and the leader must be a member.
+- Each submission has exactly one owner: a student (individual work) or a group (group work).
+- The views `assignment_recipients` and `assignment_student_status` give each student's status on each assignment: pending, submitted or acknowledged. A group's acknowledgment is shared by every member.
+
+**JWT**
+
+- Tokens use HS256 only. The payload holds the user id, role and email, and expires after `JWT_EXPIRES_IN` (default 1 day).
+- `POST /api/auth/login` returns `redirectTo` (`/student/overview` or `/professor/overview`) based on the role.
+- Requests without a valid token get 401. Requests with a role that is not allowed get 403.
+- Password checks take the same time whether or not the user exists.
+
+**Tests** (start the API first)
+
+- `cd backend && npm test` runs the API suite (20 checks) and the JWT suite (13 checks).
+- `cd frontend/tests && npm install && npm run live` checks that the frontend signs in through the real API and loads courses from PostgreSQL.
