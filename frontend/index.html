@@ -118,7 +118,7 @@ const uid=()=>Math.random().toString(36).slice(2,10),date=d=>new Date(d).toLocal
 const demoSeed=()=>({courses:[{id:'demo-course',course_code:'CS301',title:'Full Stack Web Development',description:'Build modern full-stack applications with React, Express and PostgreSQL.',department:'Computer Science',semester:'2026-27',professor_name:'Dr. Priya Raman',student_count:1,assignment_count:2}],groups:[{id:'demo-group',name:'Team Alpha',description:'Collaborative full-stack project group.',course_id:'demo-course',course_title:'Full Stack Web Development',viewer_is_leader:true,members:[{id:'demo-student',name:'Alex Morgan',email:'student@joineazy.com',studentId:'2024-0142',isLeader:true}]}],assignments:[{id:'demo-a1',course_id:'demo-course',course_title:'Full Stack Web Development',title:'Build a Course Dashboard',description:'Create a responsive dashboard with course cards, progress and assignment details.',instructions:'Submit your source code and a short walkthrough video.',due_date:new Date(Date.now()+7*86400000).toISOString(),onedrive_url:'https://onedrive.live.com/',submission_type:'individual',visibility:'all',status:'published',professor_name:'Dr. Priya Raman',submissions:[]},{id:'demo-a2',course_id:'demo-course',course_title:'Full Stack Web Development',title:'Team Project Milestone',description:'Submit the first milestone of your group project.',instructions:'Include team responsibilities and architecture.',due_date:new Date(Date.now()+12*86400000).toISOString(),onedrive_url:'https://onedrive.live.com/',submission_type:'group',visibility:'groups',status:'published',professor_name:'Dr. Priya Raman',group_ids:['demo-group'],submissions:[]}],submissions:[],analytics:{courses:1,students:1,assignments:2,submissions:0,acknowledged:0,groups:1}});
 const DEMO={student:{email:'student@joineazy.com',password:'Student123',id:'2024-0142',name:'Alex Morgan',role:'student',department:'Computer Science'},professor:{email:'admin@joineazy.com',password:'Admin123',id:'PRF-1024',name:'Dr. Priya Raman',role:'professor',department:'Computer Science'}};
 const departments=['Computer Science','Data Science','Information Systems','Mathematics','Business Administration'];
-const Icon=({name})=>h('span',{className:'inline-flex w-5 justify-center text-base','aria-hidden':'true'},({home:'⌂',grid:'▦',book:'▤',users:'♧',file:'▧',check:'✓',chart:'▥',plus:'＋',logout:'↪',search:'⌕',clock:'◷',edit:'✎',trash:'⌫',eye:'◉',arrow:'→',bell:'♧',menu:'☰',calendar:'▦'})[name]||'•');
+
 const Btn=({children,variant='primary',...props})=>h('button',{type:props.type||'button',...props,className:'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg disabled:opacity-50 '+(variant==='primary'?'bg-[#163A63] text-white hover:bg-[#24527f]':variant==='danger'?'bg-red-600 text-white':'border border-[#dce5ef] bg-white text-[#163A63] hover:bg-[#f3f7fb]')+' '+(props.className||'')},children);
 const Card=({children,className=''})=>h('section',{className:'rounded-2xl border border-[#e5eaf1] bg-white p-5 shadow-sm '+className},children);
 const Field=({label,children,error})=>h('label',{className:'block space-y-1.5'},h('span',{className:'block text-sm font-medium text-[#263c59]'},label),children,error&&h('span',{id:(label||'field').toLowerCase().replace(/[^a-z0-9]+/g,'')+'-error',className:'text-xs text-red-600'},error));
@@ -260,7 +260,7 @@ function AssignmentDetail({data,role,actions,go,assignmentId}){
   const [submissionUrl,setSubmissionUrl]=useState('');
   const [note,setNote]=useState('');
   const [groupId,setGroupId]=useState('');
-  const [message,setMessage]=useState('');
+  const [message,setMessage]=useState(''),[done,setDone]=useState('');
   const [busy,setBusy]=useState(false);
   if(!item)return h('div',{className:'space-y-4'},h(Btn,{variant:'secondary',onClick:()=>go('/'+role+'/assignments')},'← Back to assignments'),h(Card,null,'Assignment not found.'));
   const eligibleGroups=data.groups.filter(g=>!item.group_ids?.length||item.group_ids.includes(g.id));
@@ -276,7 +276,7 @@ function AssignmentDetail({data,role,actions,go,assignmentId}){
   const submit=async()=>{
     if(item.submission_type==='group'&&!eligibleGroups.some(g=>g.id===groupId)){setMessage('You are not in an eligible group for this assignment.');return;}
     setBusy(true);
-    try{await actions.submitAssignment(item.id,{submissionUrl,note,groupId:item.submission_type==='group'?groupId:undefined});setMessage('Submission saved.');}
+    try{await actions.submitAssignment(item.id,{submissionUrl,note,groupId:item.submission_type==='group'?groupId:undefined});setMessage('Submission saved.');setDone('Submitted');}
     catch(e){setMessage(e.message||'Could not submit assignment.');}
     finally{setBusy(false);}
   };
@@ -284,7 +284,7 @@ function AssignmentDetail({data,role,actions,go,assignmentId}){
     if(!mine||mine.acknowledged_at)return;
     const group=mine.group_id&&data.groups.find(g=>g.id===mine.group_id);
     if(group&&!group.viewer_is_leader){setMessage('Only the group leader can acknowledge this submission.');return;}
-    setBusy(true);try{await actions.acknowledge(mine.id);setMessage('Submission acknowledged.');}catch(e){setMessage(e.message||'Could not acknowledge submission.');}finally{setBusy(false);}
+    setBusy(true);try{await actions.acknowledge(mine.id);setMessage('Submission acknowledged.');setDone('Acknowledged');}catch(e){setMessage(e.message||'Could not acknowledge submission.');}finally{setBusy(false);}
   };
   return h('div',{className:'space-y-5'},
     h('div',{className:'flex flex-wrap items-center justify-between gap-3'},
@@ -355,7 +355,7 @@ function AssignmentDetail({data,role,actions,go,assignmentId}){
         h(Btn,{disabled:busy||(item.submission_type==='group'&&!eligibleGroups.length),onClick:submit},busy?'Submitting…':'Submit assignment')
       )
     ),
-    message&&h('div',{className:'flex items-center gap-2 text-sm font-semibold text-emerald-700'},h('svg',{viewBox:'0 0 24 24',className:'h-5 w-5',fill:'none','aria-hidden':true},h('path',{d:'M4 12.5l5 5L20 6',stroke:'currentColor',strokeWidth:'2.5',strokeLinecap:'round',strokeLinejoin:'round',className:'check-draw'})),message)
+    done&&h('div',{className:'flex items-center gap-2 text-sm font-semibold text-emerald-700 motion-safe:animate-[fadeIn_.25s_ease-out]'},h('svg',{viewBox:'0 0 24 24',className:'h-5 w-5',fill:'none','aria-hidden':true},h('path',{d:'M4 12.5l5 5L20 6',stroke:'currentColor',strokeWidth:'2.5',strokeLinecap:'round',strokeLinejoin:'round',className:'check-draw'})),done+' successfully.'),message&&h('div',{className:'flex items-center gap-2 text-sm font-semibold text-emerald-700'},h('svg',{viewBox:'0 0 24 24',className:'h-5 w-5',fill:'none','aria-hidden':true},h('path',{d:'M4 12.5l5 5L20 6',stroke:'currentColor',strokeWidth:'2.5',strokeLinecap:'round',strokeLinejoin:'round',className:'check-draw'})),message)
   );
 }
 
