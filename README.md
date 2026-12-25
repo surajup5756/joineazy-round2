@@ -209,3 +209,16 @@ Screenshot comparison and a browser-based responsive audit were not completed in
 ### Local preview
 
 The current frontend is a single HTML file using React 18 UMD and Tailwind Play CDN. Open `frontend/index.html` with VS Code Live Server while connected to the internet so the existing CDN dependencies can load. For persistent API-backed workflows, start the backend and PostgreSQL using the existing setup instructions above.
+
+## Frontend checks
+
+The frontend tests run in Node with jsdom and the local React 18.3.1 builds, without a browser. They are in `frontend/tests/`:
+
+```bash
+cd frontend/tests && npm install && npm test
+```
+
+- `flow-test.js` runs the demo-mode flow: landing, portal, student and professor sign-in, course-to-assignment navigation, assignment detail, submit, acknowledge, delete confirmation, and every dashboard route. It fails on any console error.
+- `auth-fallback-test.js` confirms that, when `/api/health` succeeds, demo credentials are not used and the real API error is shown.
+
+Not yet verified: screenshot comparison in `docs/before/` and `docs/after/`, and the responsive check at 375px, 768px and 1280px. These need a real browser, which was not available in this environment.
