@@ -179,3 +179,10 @@ ALTER TABLE assignments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE assignment_groups ENABLE ROW LEVEL SECURITY;
 ALTER TABLE assignment_students ENABLE ROW LEVEL SECURITY;
 ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
+
+-- Security hardening found by the Supabase security advisor.
+-- Views run with the caller's permissions, so RLS on the base tables applies to API callers.
+ALTER VIEW assignment_recipients SET (security_invoker = true);
+ALTER VIEW assignment_student_status SET (security_invoker = true);
+-- Fixed search_path so the trigger function cannot be redirected to another schema.
+ALTER FUNCTION enforce_one_group_per_course() SET search_path = public;
