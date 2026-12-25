@@ -167,3 +167,15 @@ CREATE VIEW assignment_student_status AS
       ON s.assignment_id = r.assignment_id
      AND ((r.group_id IS NOT NULL AND s.group_id = r.group_id)
        OR (r.group_id IS NULL AND s.student_id = r.student_id));
+
+-- Supabase exposes public tables through its API with the anon key. Enabling RLS with no policies
+-- blocks that access. The backend connects as the table owner, so it is not affected.
+ALTER TABLE users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE courses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE course_enrollments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE group_members ENABLE ROW LEVEL SECURITY;
+ALTER TABLE assignments ENABLE ROW LEVEL SECURITY;
+ALTER TABLE assignment_groups ENABLE ROW LEVEL SECURITY;
+ALTER TABLE assignment_students ENABLE ROW LEVEL SECURITY;
+ALTER TABLE submissions ENABLE ROW LEVEL SECURITY;
