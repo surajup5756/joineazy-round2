@@ -12,6 +12,8 @@ import analyticsRoutes from './routes/analytics.js';
 import courseRoutes from './routes/courses.js';
 import {authenticate} from './middleware/auth.js';
 dotenv.config();
+const jwtSecret=process.env.JWT_SECRET||'';
+if(jwtSecret.length<32||/replace_this/i.test(jwtSecret)){console.error('JWT_SECRET must be set to a random value of at least 32 characters in backend/.env');process.exit(1);}
 const app=express();
 app.use(helmet());
 app.use(cors({origin:(process.env.CORS_ORIGIN||'http://127.0.0.1:5500,http://localhost:5500,http://localhost:5173').split(','),credentials:false}));
@@ -23,6 +25,6 @@ app.use('/api/groups',authenticate,groupRoutes);
 app.use('/api/assignments',authenticate,assignmentRoutes);
 app.use('/api/submissions',authenticate,submissionRoutes);
 app.use('/api/analytics',authenticate,analyticsRoutes);
-app.use((err,_req,res,_next)=>{console.error(err);if(err.code==='23505')return res.status(409).json({message:'A record with these details already exists'});if(err.name==='ZodError')return res.status(400).json({message:err.issues[0]?.message||'Invalid input'});res.status(500).json({message:'Internal server error'})});
+app.use((err,_req,res,_next)=>{console.error(err);if(err.code==='P0001')return res.status(400).json({message:err.message});if(['23514','22P02','22007'].includes(err.code))return res.status(400).json({message:'One of the submitted fields is invalid'});if(err.code==='23505')return res.status(409).json({message:'A record with these details already exists'});if(err.name==='ZodError')return res.status(400).json({message:err.issues[0]?.message||'Invalid input'});res.status(500).json({message:'Internal server error'})});
 const port=process.env.PORT||4000;
 app.listen(port,()=>console.log(`Joineazy API running at http://localhost:${port}`));
