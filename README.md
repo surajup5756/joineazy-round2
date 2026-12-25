@@ -199,6 +199,8 @@ Open an assignment from its assignment card using **View details**. The detail v
 
 ### Screenshots
 
+Full-page screenshots are in `docs/before/` (before the responsive fix) and `docs/after/` (current state).
+
 The following folders are reserved for visual regression evidence. Add full-page captures at 375px, 768px, and 1280px for landing, portal chooser, both auth pages, both dashboards, assignment list, and create-assignment modal.
 
 - `docs/before/` — baseline screenshots
@@ -221,4 +223,9 @@ cd frontend/tests && npm install && npm test
 - `flow-test.js` runs the demo-mode flow: landing, portal, student and professor sign-in, course-to-assignment navigation, assignment detail, submit, acknowledge, delete confirmation, and every dashboard route. It fails on any console error.
 - `auth-fallback-test.js` confirms that, when `/api/health` succeeds, demo credentials are not used and the real API error is shown.
 
-Not yet verified: screenshot comparison in `docs/before/` and `docs/after/`, and the responsive check at 375px, 768px and 1280px. These need a real browser, which was not available in this environment.
+Visual and responsive checks (run with a headless Chromium through puppeteer-core):
+
+- `docs/before/` and `docs/after/` hold full-page screenshots of the eight required screens at 375px, 768px and 1280px, plus `audit.json`. The audit checks each screen for horizontal overflow. No screen overflowed at any width.
+- The one responsive fix was a darker hero overlay below 760px, so the headline and copy stay readable over the campus photo.
+- The campus photo is now loaded from `frontend/assets/university-campus.jpg` instead of three embedded base64 copies. The 24 screenshots are pixel-identical before and after this change.
+- Desktop and tablet were checked by the overflow audit and the screenshots. The visual review covered the mobile landing page and the create-assignment modal.
