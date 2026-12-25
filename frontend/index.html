@@ -100,6 +100,9 @@ main.auth-screen{background-image:linear-gradient(rgba(14,38,61,.30),rgba(14,38,
 .check-draw{stroke-dasharray:28;stroke-dashoffset:28;animation:checkDraw .6s ease forwards}
 @keyframes checkDraw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.check-draw{animation:none;stroke-dashoffset:0}.motion-safe\\:animate-\\[fadeIn_\\.25s_ease-out\\]{animation:none}}
+
+/* Task 8: mobile hero text contrast. Darker overlay so the headline and copy stay readable over the photo. */
+@media(max-width:760px){.home-hero:before{background:linear-gradient(180deg,rgba(4,22,39,.80) 0%,rgba(4,22,39,.64) 100%)}}
 </style>
 
 <style>
